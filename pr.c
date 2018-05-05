@@ -108,7 +108,6 @@ pr(struct inclist *ip, const char *file, const char *base)
 	static int	current_len;
 	register int	len, i;
 	const char *	quoted;
-	char	buf[ BUFSIZ ];
 	char	quotebuf[ BUFSIZ ];
 
 	printed = TRUE;
@@ -116,15 +115,13 @@ pr(struct inclist *ip, const char *file, const char *base)
 	len = strlen(quoted)+1;
 	if (current_len + len > width || file != lastfile) {
 		lastfile = file;
-		snprintf(buf, sizeof(buf), "\n%s%s%s: %s",
+		current_len = fprintf(stdout, "\n%s%s%s: %s",
 			 objprefix, base, objsuffix, quoted);
-		len = current_len = strlen(buf);
 	}
 	else {
-		snprintf(buf, sizeof(buf), " %s", quoted);
+		fprintf(stdout, " %s", quoted);
 		current_len += len;
 	}
-	fwrite(buf, len, 1, stdout);
 
 	/*
 	 * If verbose is set, then print out what this file includes.
