@@ -4,7 +4,7 @@ dnl Process this file with autoconf to create configure.
 # Initialize Autoconf
 AC_PREREQ([2.60])
 AC_INIT([makedepend], [1.0.5],
-        [https://bugs.freedesktop.org/enter_bug.cgi?product=xorg])
+        [https://gitlab.freedesktop.org/xorg/util/makedepend/issues])
 AC_CONFIG_SRCDIR([Makefile.am])
 AC_CONFIG_HEADERS([makedepend-config.h])
 
