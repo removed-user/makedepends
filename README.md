@@ -1,6 +1,8 @@
 makedepend - create dependencies in makefiles
 ---------------------------------------------
 
+makedepend parses C sources to make dependency lists for Makefiles.
+
 All questions regarding this software should be directed at the
 Xorg mailing list:
 
