@@ -29,4 +29,5 @@ AC_SYS_LARGEFILE
 dnl Check for pkg-config packages
 PKG_CHECK_MODULES(X, [xproto >= 7.0.17])
 
-AC_OUTPUT([Makefile])
+AC_CONFIG_FILES([Makefile])
+AC_OUTPUT
