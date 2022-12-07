@@ -71,7 +71,7 @@ add_include(struct filepointer *filep, struct inclist *file,
 static const char *
 quoteColons(const char *input, char *outputbuffer, size_t bufsize)
 {
-    const char *tmp = input;
+    const char *tmp;
     const char *loc;
     char *output = outputbuffer;
 
