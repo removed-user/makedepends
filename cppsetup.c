@@ -38,7 +38,7 @@ struct _parse_data {
 static const char *
 my_if_errors(IfParser *ip, const char *cp, const char *expecting)
 {
-    struct _parse_data *pd = (struct _parse_data *) ip->data;
+    struct _parse_data *pd = ip->data;
     long lineno = pd->filep->f_line;
     const char *filename = pd->filename;
     char prefix[300];
@@ -66,7 +66,7 @@ static struct symtab **
 lookup_variable(IfParser *ip, const char *var, int len)
 {
     char tmpbuf[MAXNAMELEN + 1];
-    struct _parse_data *pd = (struct _parse_data *) ip->data;
+    struct _parse_data *pd = ip->data;
 
     if (len > MAXNAMELEN)
         return NULL;
@@ -125,7 +125,7 @@ cppsetup(const char *filename, const char *line,
     ip.funcs.handle_error = my_if_errors;
     ip.funcs.eval_defined = my_eval_defined;
     ip.funcs.eval_variable = my_eval_variable;
-    ip.data = (char *) &pd;
+    ip.data = &pd;
 
     (void) ParseIfExpression(&ip, line, &val);
     if (val)

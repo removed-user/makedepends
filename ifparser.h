@@ -70,7 +70,7 @@ typedef struct _if_parser {
         long (*eval_variable)(struct _if_parser *, const char *, int);
         int (*eval_defined)(struct _if_parser *, const char *, int);
     } funcs;
-    char *data;
+    struct _parse_data *data;
 } IfParser;
 
 const char *ParseIfExpression(IfParser *, const char *, long *);
