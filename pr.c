@@ -132,7 +132,7 @@ pr(struct inclist *ip, const char *file, const char *base)
     ip->i_flags |= NOTIFIED;
     lastfile = NULL;
     printf("\n# %s includes:", ip->i_file);
-    for (int i = 0; i < ip->i_listlen; i++)
+    for (unsigned int i = 0; i < ip->i_listlen; i++)
         printf("\n#\t%s", ip->i_list[i]->i_incstring);
 }
 
@@ -144,6 +144,6 @@ recursive_pr_include(struct inclist *head, const char *file, const char *base)
     head->i_flags |= MARKED;
     if (head->i_file != file)
         pr(head, file, base);
-    for (int i = 0; i < head->i_listlen; i++)
+    for (unsigned int i = 0; i < head->i_listlen; i++)
         recursive_pr_include(head->i_list[i], file, base);
 }

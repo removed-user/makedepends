@@ -593,7 +593,7 @@ getnextline(struct filepointer *filep)
     char *p,                    /* walking pointer */
          *eof,                  /* end of file pointer */
          *bol;                  /* beginning of line pointer */
-    int   lineno;               /* line number */
+    long  lineno;               /* line number */
 
     /*
      * Fake the "-include" line files in form of #include to the
