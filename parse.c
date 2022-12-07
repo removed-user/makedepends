@@ -38,10 +38,11 @@ gobble(struct filepointer *filep, struct inclist *file,
        struct inclist *file_red)
 {
     char *line;
-    int   type;
 
     while ((line = getnextline(filep))) {
-        switch (type = deftype(line, filep, file_red, file, FALSE)) {
+        int   type = deftype(line, filep, file_red, file, FALSE);
+
+        switch (type) {
         case IF:
         case IFFALSE:
         case IFGUESSFALSE:
@@ -247,9 +248,7 @@ deftype(char *line, struct filepointer *filep,
 struct symtab **
 fdefined(const char *symbol, struct inclist *file, struct inclist **srcfile)
 {
-    struct inclist **ip;
     struct symtab **val;
-    int             i;
     static int      recurse_lvl = 0;
 
     if (file->i_flags & DEFCHECKED)
@@ -260,13 +259,17 @@ fdefined(const char *symbol, struct inclist *file, struct inclist **srcfile)
         debug(1, ("%s defined in %s as %s\n",
                   symbol, file->i_file, (*val)->s_value));
     if (val == NULL && file->i_list) {
-        for (ip = file->i_list, i = 0; i < file->i_listlen; i++, ip++)
+        struct inclist **ip;
+        int              i;
+
+        for (ip = file->i_list, i = 0; i < file->i_listlen; i++, ip++) {
             if (file->i_merged[i] == FALSE) {
                 val = fdefined(symbol, *ip, srcfile);
                 file->i_merged[i] = merge2defines(file, *ip);
                 if (val != NULL)
                     break;
             }
+        }
     }
     else if (val != NULL && srcfile != NULL)
         *srcfile = file;
@@ -448,12 +451,10 @@ slookup(const char *symbol, struct inclist *file)
 static int
 merge2defines(struct inclist *file1, struct inclist *file2)
 {
-    int i;
-
     if ((file1 == NULL) || (file2 == NULL) || !(file2->i_flags & FINISHED))
         return 0;
 
-    for (i = 0; i < file2->i_listlen; i++)
+    for (int i = 0; i < file2->i_listlen; i++)
         if (file2->i_merged[i] == FALSE)
             return 0;
 
@@ -524,14 +525,12 @@ int
 find_includes(struct filepointer *filep, struct inclist *file,
               struct inclist *file_red, int recursion, boolean failOK)
 {
-    struct inclist *inclistp;
-    const char **includedirsp;
     char *line;
-    int type;
-    boolean recfailOK;
 
     while ((line = getnextline(filep))) {
-        switch (type = deftype(line, filep, file_red, file, TRUE)) {
+        int type = deftype(line, filep, file_red, file, TRUE);
+
+        switch (type) {
         case IF:
  doif:
             type = find_includes(filep, file, file_red, recursion + 1, failOK);
@@ -544,6 +543,9 @@ find_includes(struct filepointer *filep, struct inclist *file,
         case IFFALSE:
         case IFGUESSFALSE:
  doiffalse:
+        {
+            boolean recfailOK;
+
             if (type == IFGUESSFALSE || type == ELIFGUESSFALSE)
                 recfailOK = TRUE;
             else
@@ -555,6 +557,7 @@ find_includes(struct filepointer *filep, struct inclist *file,
                 goto doif;
             else if ((type == ELIFFALSE) || (type == ELIFGUESSFALSE))
                 goto doiffalse;
+        }
             break;
         case IFDEF:
         case IFNDEF:
@@ -613,13 +616,16 @@ find_includes(struct filepointer *filep, struct inclist *file,
         case INCLUDEDOT:
         case INCLUDENEXT:
         case INCLUDENEXTDOT:
-            inclistp = inclistnext;
-            includedirsp = includedirsnext;
+        {
+            struct inclist *inclistp = inclistnext;
+            const char **includedirsp = includedirsnext;
+
             debug(2, ("%s, reading %s, includes %s\n",
                       file_red->i_file, file->i_file, line));
             add_include(filep, file, file_red, line, type, failOK);
             inclistnext = inclistp;
             includedirsnext = includedirsp;
+        }
             break;
         case ERROR:
         case WARNING:

@@ -32,7 +32,6 @@ add_include(struct filepointer *filep, struct inclist *file,
             boolean failOK)
 {
     struct inclist *newfile;
-    struct filepointer *content;
 
     /*
      * First decide what the pathname of this include file really is.
@@ -55,6 +54,8 @@ add_include(struct filepointer *filep, struct inclist *file,
     if (newfile) {
         included_by(file, newfile);
         if (!(newfile->i_flags & SEARCHED)) {
+            struct filepointer *content;
+
             newfile->i_flags |= SEARCHED;
             content = getfile(newfile->i_file);
             find_includes(content, newfile, file_red, 0, failOK);
@@ -106,7 +107,7 @@ pr(struct inclist *ip, const char *file, const char *base)
 {
     static const char *lastfile;
     static int current_len;
-    int len, i;
+    int len;
     const char *quoted;
     char quotebuf[BUFSIZ];
 
@@ -131,20 +132,18 @@ pr(struct inclist *ip, const char *file, const char *base)
     ip->i_flags |= NOTIFIED;
     lastfile = NULL;
     printf("\n# %s includes:", ip->i_file);
-    for (i = 0; i < ip->i_listlen; i++)
+    for (int i = 0; i < ip->i_listlen; i++)
         printf("\n#\t%s", ip->i_list[i]->i_incstring);
 }
 
 void
 recursive_pr_include(struct inclist *head, const char *file, const char *base)
 {
-    int i;
-
     if (head->i_flags & MARKED)
         return;
     head->i_flags |= MARKED;
     if (head->i_file != file)
         pr(head, file, base);
-    for (i = 0; i < head->i_listlen; i++)
+    for (int i = 0; i < head->i_listlen; i++)
         recursive_pr_include(head->i_list[i], file, base);
 }
