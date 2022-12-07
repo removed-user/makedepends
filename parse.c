@@ -31,7 +31,29 @@ static int deftype(char *line, struct filepointer *filep,
                    int parse_it);
 static int zero_value(char *filename, char *exp, struct filepointer *filep,
                       struct inclist *file_red);
+static struct symtab **slookup(const char *symbol, struct inclist *file);
 static boolean merge2defines(struct inclist *file1, struct inclist *file2);
+
+static const char *const directives[] = {
+    "if",
+    "ifdef",
+    "ifndef",
+    "else",
+    "endif",
+    "define",
+    "undef",
+    "include",
+    "line",
+    "pragma",
+    "error",
+    "ident",
+    "sccs",
+    "elif",
+    "eject",
+    "warning",
+    "include_next",
+    NULL
+};
 
 static int
 gobble(struct filepointer *filep, struct inclist *file,
@@ -245,7 +267,7 @@ deftype(char *line, struct filepointer *filep,
     return (ret);
 }
 
-struct symtab **
+static struct symtab **
 fdefined(const char *symbol, struct inclist *file, struct inclist **srcfile)
 {
     struct symtab **val;
