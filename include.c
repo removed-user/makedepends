@@ -71,7 +71,7 @@ issymbolic(const char *dir, const char *component)
 static void
 remove_dotdot(char *path)
 {
-    register char       *end, *from, *to, **cp;
+    char        *end, *from, *to, **cp;
     char        *components[MAXFILES], newpath[BUFSIZ];
     boolean     component_copied;
 
@@ -142,7 +142,7 @@ remove_dotdot(char *path)
 struct inclist *
 newinclude(const char *newfile, const char *incstring)
 {
-    register struct inclist *ip;
+    struct inclist *ip;
 
     /*
      * First, put this file on the global list of include files.
@@ -164,7 +164,7 @@ newinclude(const char *newfile, const char *incstring)
 void
 included_by(struct inclist *ip, struct inclist *newfile)
 {
-    register int i;
+    int i;
 
     if (ip == NULL)
         return;
@@ -210,7 +210,7 @@ included_by(struct inclist *ip, struct inclist *newfile)
 void
 inc_clean(void)
 {
-    register struct inclist *ip;
+    struct inclist *ip;
 
     for (ip = inclist; ip < inclistp; ip++) {
         ip->i_flags &= ~MARKED;
@@ -225,7 +225,7 @@ static const char *
 find_full_inc_path(const char *file, const char *include, int type)
 {
     static char         path[BUFSIZ];
-    register const char **pp, *p;
+    const char        **pp, *p;
     struct stat         st;
 
     if (inclistnext == inclist) {

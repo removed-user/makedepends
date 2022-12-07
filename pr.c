@@ -31,8 +31,8 @@ add_include(struct filepointer *filep, struct inclist *file,
             struct inclist *file_red, const char *include, int type,
             boolean failOK)
 {
-    register struct inclist *newfile;
-    register struct filepointer *content;
+    struct inclist *newfile;
+    struct filepointer *content;
 
     /*
      * First decide what the pathname of this include file really is.
@@ -106,7 +106,7 @@ pr(struct inclist *ip, const char *file, const char *base)
 {
     static const char *lastfile;
     static int current_len;
-    register int len, i;
+    int len, i;
     const char *quoted;
     char quotebuf[BUFSIZ];
 
