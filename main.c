@@ -144,7 +144,6 @@ main(int argc, char *argv[])
     struct inclist *ip;
     char *makefile = NULL;
     struct filepointer *filecontent;
-    const struct symtab *psymp = predefs;
     const char *endmarker = NULL;
     char *defincdir = NULL;
     char **undeflist = NULL;
@@ -152,9 +151,9 @@ main(int argc, char *argv[])
 
     ProgramName = argv[0];
 
-    while (psymp->s_name) {
+    for (const struct predef_symtab *psymp = predefs ;
+         psymp->s_name != NULL ; psymp++) {
         define2(psymp->s_name, psymp->s_value, &maininclist);
-        psymp++;
     }
 #ifdef __sun
     /* Solaris predefined values that are computed, not hardcoded */
