@@ -336,7 +336,7 @@ define2(const char *name, const char *val, struct inclist *file)
         const char *s2;
         int middle = (first + last) / 2;
 
-        /* Fast inline strchr() */
+        /* Fast inline strcmp() */
         s1 = name;
         s2 = file->i_defs[middle]->s_name;
         while (*s1++ == *s2++)
@@ -427,7 +427,7 @@ slookup(const char *symbol, struct inclist *file)
         const char *s2;
         int middle = (first + last) / 2;
 
-        /* Fast inline strchr() */
+        /* Fast inline strcmp() */
         s1 = symbol;
         s2 = file->i_defs[middle]->s_name;
         while (*s1++ == *s2++)
