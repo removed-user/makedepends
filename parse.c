@@ -617,14 +617,14 @@ find_includes(struct filepointer *filep, struct inclist *file,
         case INCLUDENEXT:
         case INCLUDENEXTDOT:
         {
-            struct inclist *inclistp = inclistnext;
-            const char **includedirsp = includedirsnext;
+            struct inclist *inclist_save = inclistnext;
+            const char **includedirs_save = includedirsnext;
 
             debug(2, ("%s, reading %s, includes %s\n",
                       file_red->i_file, file->i_file, line));
             add_include(filep, file, file_red, line, type, failOK);
-            inclistnext = inclistp;
-            includedirsnext = includedirsp;
+            inclistnext = inclist_save;
+            includedirsnext = includedirs_save;
         }
             break;
         case ERROR:
