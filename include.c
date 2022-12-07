@@ -143,7 +143,7 @@ remove_dotdot(char *path)
  * Add an include file to the list of those included by 'file'.
  */
 struct inclist *
-newinclude(const char *newfile, const char *incstring)
+newinclude(const char *newfile, const char *incstring, const char *incpath)
 {
     struct inclist *ip;
 
@@ -164,6 +164,20 @@ newinclude(const char *newfile, const char *incstring)
         if (ip->i_incstring == NULL)
             fatalerr("strdup() failure in %s()\n", __func__);
     }
+
+    if (incpath == NULL) {
+        char r_include[PATHMAX + 1];
+
+        if (realpath(ip->i_file, r_include) == NULL)
+            ip->i_realpath = ip->i_file;
+        else
+            ip->i_realpath = strdup(r_include);
+    }
+    else {
+        ip->i_realpath = strdup(incpath);
+    }
+    if (ip->i_realpath == NULL)
+        fatalerr("strdup() failure in %s()\n", __func__);
 
     inclistnext = inclistp;
     return (ip);
@@ -328,16 +342,12 @@ inc_path(const char *file, const char *include, int type)
             /*
              * Same filename but same file ?
              */
-            char r_saved_path[PATHMAX + 1];
-
-            if (realpath(ip->i_file, r_saved_path) == NULL)
-                continue;
-            if (!strcmp(r_include, r_saved_path)) {
+            if (!strcmp(r_include, ip->i_realpath)) {
                 inclistnext = ip + 1;
                 return ip;
             }
         }
     }
 
-    return newinclude(fp, include);
+    return newinclude(fp, include, r_include);
 }

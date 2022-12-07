@@ -518,7 +518,7 @@ main(int argc, char *argv[])
         DBG_PRINT(stderr, "file: %s\n", *fp);
         filecontent = getfile(*fp);
         setfile_cmdinc(filecontent, cmdinc_count, cmdinc_list);
-        ip = newinclude(*fp, (char *) NULL);
+        ip = newinclude(*fp, NULL, NULL);
 
         find_includes(filecontent, ip, ip, 0, FALSE);
         freefile(filecontent);

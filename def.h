@@ -112,6 +112,7 @@ struct symtab {
 struct inclist {
     char                *i_incstring;   /* string from #include line */
     char                *i_file;        /* path name of the include file */
+    char                *i_realpath;    /* path name processed by realpath() */
     struct inclist      **i_list;       /* list of files it itself includes */
     struct symtab       **i_defs;       /* symbol table for this file and its
                                            children when merged */
@@ -146,7 +147,8 @@ struct symtab **fdefined(const char *symbol, struct inclist *file,
                          struct inclist **srcfile);
 struct filepointer *getfile(const char *file);
 void included_by(struct inclist *ip, struct inclist *newfile);
-struct inclist *newinclude(const char *newfile, const char *incstring);
+struct inclist *newinclude(const char *newfile, const char *incstring,
+                           const char *incpath);
 void inc_clean(void);
 struct inclist *inc_path(const char *file, const char *include, int type);
 
