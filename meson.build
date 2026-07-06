@@ -37,12 +37,13 @@ conf.set_quoted('PACKAGE_STRING', package_string)
 
 # Replaces AC_USE_SYSTEM_EXTENSIONS
 if host_machine.system() == 'sunos'
-    add_project_arguments('-D__EXTENSIONS__', language: ['c'])
+    system_extensions = '-D__EXTENSIONS__'
 elif host_machine.system() == 'netbsd'
-    add_project_arguments('-D_OPENBSD_SOURCE', language: ['c'])
+    system_extensions = '-D_OPENBSD_SOURCE'
 else
-    add_project_arguments('-D_GNU_SOURCE', language: ['c'])
+    system_extensions = '-D_GNU_SOURCE'
 endif
+add_project_arguments(system_extensions, language: ['c'])
 
 cc = meson.get_compiler('c')
 
@@ -53,9 +54,11 @@ endif
 
 
 # Checks for functions
+func_prefix = ['#include <stdio.h>', '#include <stdlib.h>',
+               '#include <unistd.h>', '#include <sys/stat.h>']
 funcs = ['rename', 'fchmod', 'reallocarray']
 foreach f: funcs
-  has_func = cc.has_function(f)
+  has_func = cc.has_function(f, args: system_extensions, prefix: func_prefix)
   have_f_name = 'HAVE_' + f.to_upper().underscorify()
   conf.set(have_f_name, has_func ? '1' : false,
     description: f'Define to 1 if you have the \'@f@\' function.')
