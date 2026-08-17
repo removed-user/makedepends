@@ -25,7 +25,7 @@
 project(
   'makedepend',
   'c',
-  version: '1.0.9',
+  version: '1.0.10',
   license: 'MIT-open-group AND HPND-sell-variant',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
